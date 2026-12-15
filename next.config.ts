@@ -24,6 +24,18 @@ const nextConfig: NextConfig = {
         source: "/prep/account-deletion",
         destination: "/prep/account-deletion/index.html",
       },
+      {
+        source: "/dayaide",
+        destination: "/dayaide/index.html",
+      },
+      {
+        source: "/dayaide/privacy",
+        destination: "/dayaide/privacy/index.html",
+      },
+      {
+        source: "/dayaide/delete-account",
+        destination: "/dayaide/delete-account/index.html",
+      },
     ];
   },
 };
