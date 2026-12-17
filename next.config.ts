@@ -50,9 +50,10 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/prep/get",
-        // Next.js decodes the destination once, so %253D is sent as %3D.
+        // Vercel sends this exactly as written. (Local `next start` decodes
+        // %3D to "=", so check the Location header on the live site.)
         destination:
-          "https://play.google.com/store/apps/details?id=in.arquentra.prep&referrer=utm_source%253Darena_share",
+          "https://play.google.com/store/apps/details?id=in.arquentra.prep&referrer=utm_source%3Darena_share",
         statusCode: 302,
       },
     ];
