@@ -1,0 +1,15 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "in.arquentra.prep",
+      "sha256_cert_fingerprints": [
+        "0D:41:43:14:FB:79:CB:C5:4A:6F:32:E9:3C:76:24:53:BE:90:2A:F4:8B:04:EC:6D:1A:13:91:53:BA:A9:33:49",
+        "E8:AA:F3:32:BB:06:97:2A:8D:87:D1:E3:DA:CD:8F:80:F4:D4:23:CB:F4:25:DD:E8:40:9C:95:DF:2C:60:28:54",
+        "68:B7:41:7F:61:15:53:F3:55:16:80:A8:9D:3A:BA:FE:E4:FC:71:3C:35:55:AE:20:F6:1A:23:F6:56:91:C6:C3",
+        "C8:C5:27:C5:E5:69:80:BE:53:CD:ED:16:55:07:3D:D5:C6:68:9E:71:96:CE:52:30:27:91:ED:C7:B6:70:B1:39"
+      ]
+    }
+  }
+]

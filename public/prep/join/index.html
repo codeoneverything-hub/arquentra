@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Arena invite · ARQUENTRA Prep</title>
+<meta name="description" content="RRB Station Master quiz race on ARQUENTRA Prep">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARQUENTRA Prep">
+<meta property="og:title" content="Race me in Quiz Arena">
+<meta property="og:description" content="RRB Station Master quiz race on ARQUENTRA Prep">
+<meta property="og:image" content="https://www.arquentra.in/arquentra-logo.png">
+<meta property="og:image:width" content="785">
+<meta property="og:image:height" content="498">
+<meta property="og:image:alt" content="Arquentra logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Race me in Quiz Arena">
+<meta name="twitter:description" content="RRB Station Master quiz race on ARQUENTRA Prep">
+<meta name="twitter:image" content="https://www.arquentra.in/arquentra-logo.png">
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #071a33; background: #f5f8fc; }
+body { margin: 0; }
+main { max-width: 44rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+article { padding: clamp(1.25rem, 4vw, 2.5rem); background: white; border: 1px solid #cdd7e4; border-radius: 1rem; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.75rem); margin-top: .5rem; }
+p, li { line-height: 1.6; }
+a { color: #174eaa; overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid #174eaa; outline-offset: 4px; }
+header p { margin: 0; font-weight: 700; }
+.sub { margin: -.5rem 0 1.5rem; color: #3b4d66; }
+.code-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: 1rem 1.25rem; border: 1px solid #cdd7e4; border-radius: .75rem; background: #f5f8fc; }
+.code-label { margin: 0; font-size: .85rem; color: #3b4d66; }
+.code { margin: 0; font: 700 clamp(2.2rem, 11vw, 3.25rem)/1.1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .12em; }
+.copy { min-height: 44px; padding: 0 1rem; border: 1px solid #174eaa; border-radius: .5rem; background: white; color: #174eaa; font: 600 1rem system-ui, sans-serif; cursor: pointer; }
+.actions { display: grid; gap: .75rem; margin: 1.5rem 0; }
+.btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.25rem; border-radius: .6rem; font-weight: 700; text-decoration: none; text-align: center; }
+.btn-primary { background: #174eaa; color: white; }
+.btn-secondary { border: 1px solid #174eaa; color: #174eaa; background: white; }
+.note { font-size: .95rem; color: #3b4d66; }
+.small { font-size: .9rem; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body><main><article>
+<header><p>ARQUENTRA Prep</p></header>
+
+<div id="invite" hidden>
+<h1>You're invited to a Quiz Arena race</h1>
+<p class="sub">ARQUENTRA Prep · RRB Station Master</p>
+<div class="code-box">
+<div><p class="code-label">Room code</p><p class="code" id="code"></p></div>
+<button class="copy" id="copy" type="button">Copy</button>
+</div>
+<div class="actions">
+<a class="btn btn-primary" id="open-app" href="#">Open in the app</a>
+<a class="btn btn-secondary" id="play" href="https://play.google.com/store/apps/details?id=in.arquentra.prep">Get it on Google Play</a>
+</div>
+<p class="note">Install the app, sign in, and the room opens. If it doesn't, tap Join with code in Quiz Arena and type <strong id="code-inline"></strong>. Rooms close 60 minutes after they're made.</p>
+</div>
+
+<div id="invalid">
+<h1>This invite link is not valid</h1>
+<p>Ask your friend to share the invite again, or open Quiz Arena in ARQUENTRA Prep and tap Join with code.</p>
+<p><a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=in.arquentra.prep">Get it on Google Play</a></p>
+</div>
+
+<p class="small"><a href="/prep/privacy">Privacy policy</a></p>
+</article></main>
+<script>
+(function () {
+  var match = location.pathname.match(/^\/prep\/join\/([^\/]+)\/?$/);
+  var code = match ? decodeURIComponent(match[1]).toUpperCase() : "";
+  if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) return;
+
+  var play = "https://play.google.com/store/apps/details?id=in.arquentra.prep&referrer=room%3D" + code;
+  var intent = "intent://www.arquentra.in/prep/join/" + code +
+    "#Intent;scheme=https;package=in.arquentra.prep;S.browser_fallback_url=" +
+    encodeURIComponent(play) + ";end";
+
+  document.getElementById("code").textContent = code;
+  document.getElementById("code-inline").textContent = code;
+  document.getElementById("play").href = play;
+  var openApp = document.getElementById("open-app");
+  openApp.href = intent;
+  if (!/Android/i.test(navigator.userAgent)) openApp.hidden = true;
+
+  var copy = document.getElementById("copy");
+  copy.addEventListener("click", function () {
+    function done() { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy"; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, function () {});
+    } else {
+      var range = document.createRange();
+      range.selectNodeContents(document.getElementById("code"));
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      try { document.execCommand("copy"); done(); } catch (e) {}
+    }
+  });
+
+  document.getElementById("invalid").hidden = true;
+  document.getElementById("invite").hidden = false;
+})();
+</script>
+</body></html>
